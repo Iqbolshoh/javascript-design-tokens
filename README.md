@@ -21,7 +21,7 @@ It helps developers quickly generate **color palettes** and **spacing scales** f
 ## 📂 Project Structure
 
 <pre>
-design-system-builder/
+javascript-design-tokens/
 │── index.html
 │── style.css
 │── script.js
