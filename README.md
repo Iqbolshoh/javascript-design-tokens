@@ -1,160 +1,145 @@
 # 🎨 Design System Builder
 
-A modern **Design System Generator UI** built with pure **HTML, CSS, and JavaScript**.  
-It helps developers quickly generate **color palettes** and **spacing scales** for UI design systems.
+A small, good-looking **design token generator** for the browser. 🧩 Hit **Generate** to get a fresh **colour palette**, browse a ready **spacing scale**, and **click any token to copy it** straight into your CSS.
 
----
+Plain **HTML, CSS and JavaScript**. No build step, no dependencies, no tracking. ⚡
 
-## 🚀 Live Features
+<p align="left">
+  <img src="https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Dependencies-none-success.svg?style=for-the-badge" alt="No dependencies">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="MIT License">
+</p>
 
-✨ Beautiful SaaS-style UI  
-🎨 Random Color Palette Generator  
-📏 Spacing Scale Generator  
-📋 One-click Copy to Clipboard  
-🌈 Glassmorphism + Gradient Design  
-📱 Fully Responsive Layout  
-⚡ No frameworks (Vanilla JS only)
+## 📚 Table of Contents
 
----
+- [✨ Features](#-features)
+- [📸 Screenshots](#-screenshots)
+- [🕹 How to Use](#-how-to-use)
+- [🚀 Getting Started](#-getting-started)
+- [🧩 Customising the Tokens](#-customising-the-tokens)
+- [🗂 Structure](#-structure)
+- [🛠 Tech Stack](#-tech-stack)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📬 Connect with Me](#-connect-with-me)
 
+## ✨ Features
 
-## 📂 Project Structure
+- 🎨 **Random colour palette:** six random HEX colours per click, each swatch labelled with its code.
+- 📏 **Spacing scale:** the classic `4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64` px steps, drawn as bars in proportion to their size.
+- 📋 **One-click copy:** click a swatch to copy its HEX code, or a spacing bar to copy its value (`16px`), with a short *Copied!* confirmation.
+- 🧊 **Glassmorphism UI:** frosted cards, a blurred glowing background and gradient buttons.
+- 🧭 **Sticky navbar** and a full footer, like a real SaaS landing page.
+- 📱 **Responsive layout:** two columns on desktop, one column on tablets and phones.
+- ⚡ **Zero dependencies:** three files, open `index.html` and it works.
 
-<pre>
+## 📸 Screenshots
+
+### 🖥 Desktop
+
+![Desktop](./screenshots/desktop.webp)
+
+### 📋 Copying tokens
+
+| A colour copied | A spacing value copied |
+| :---: | :---: |
+| ![Colour copied](./screenshots/color-copied.webp) | ![Spacing copied](./screenshots/spacing-copied.webp) |
+
+| A freshly generated palette |
+| :---: |
+| ![Regenerated palette](./screenshots/color-regenerated.webp) |
+
+### 📱 Tablet and mobile (390 px)
+
+| Tablet (768 px) | Mobile, first screen | Mobile, full page |
+| :---: | :---: | :---: |
+| <img src="./screenshots/tablet.webp" alt="Tablet" width="260"> | <img src="./screenshots/mobile.webp" alt="Mobile first screen" width="200"> | <img src="./screenshots/mobile-full.webp" alt="Mobile full page" width="200"> |
+
+## 🕹 How to Use
+
+1. 🎨 Press **Generate** on the *Color Palette* card to roll six new colours.
+2. 🖱 Click a swatch: its HEX code (for example `#2e2162`) is copied to the clipboard.
+3. 📏 Click a bar on the *Spacing Scale* card to copy that step, for example `16px`.
+4. 🧩 Paste the values into your CSS variables, Tailwind config or design file.
+
+> 💡 The browser only allows clipboard access on `https://` pages and on `localhost`, so run it through a local server (below) when copying does not work from `file://`.
+
+## 🚀 Getting Started
+
+```bash
+git clone https://github.com/Iqbolshoh/javascript-design-tokens.git
+cd javascript-design-tokens
+```
+
+Then either open `index.html` directly in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+VS Code users can also use the **Live Server** extension (the repo sets it to port `5501`).
+
+## 🧩 Customising the Tokens
+
+Everything lives in `script.js`:
+
+- 🎨 `randomColor()` builds one HEX colour, and `generateColors()` draws six swatches. Change the loop count for a bigger palette.
+- 📏 `generateSpacing()` reads the `sizes` array. Replace it with your own scale, for example `[2, 4, 8, 16, 32, 64]`.
+
+Colours, radii and the glass effect of the page itself are plain CSS in `style.css`.
+
+## 🗂 Structure
+
+```text
 javascript-design-tokens/
-│── index.html
-│── style.css
-│── script.js
-│── README.md
-</pre>
+├── index.html          # Navbar, hero, the two token cards, footer
+├── style.css           # Glassmorphism theme, layout, responsive rules
+├── script.js           # Palette + spacing generators and copy-to-clipboard
+├── screenshots/        # README images
+├── .vscode/            # Live Server port
+├── LICENSE
+└── README.md
+```
 
+## 🛠 Tech Stack
 
----
-
-## Color Generator
-Generates random HEX colors
-Click to copy color code
-
-## 📏 Spacing Generator
-Generates UI spacing scale
-Click to copy spacing value
-
-## 🛠️ Built With
-HTML5
-CSS3 (Glassmorphism + Gradient UI)
-JavaScript (Vanilla DOM manipulation)
-
-## 📸 UI Highlights
-Modern SaaS design style
-Smooth hover animations
-Gradient navbar & footer
-Clean responsive grid layout
-
-## 🚀 Future Improvements
-🌈 Gradient generator
-💾 Save palette (localStorage)
-📦 Export to CSS variables
-🧠 AI-based design suggestions
-🌙 Dark / Light mode toggle
-
-
-## 👨‍💻 Author
-
-**Iqbolshoh Ilhomjonov**
-
-🚀 Full-Stack Developer
-
-🌍 Uzbekistan, Samarqand
-
-🌐 https://iqbolshoh.uz/
-
-💼 Freelancer & Web Developer
-
-📈 4+ Years of Experience Building Modern Websites
-
----
-
-## ⭐ Support
-
-If you like this project, don't forget to leave a star ⭐ on GitHub. Your support helps motivate the development of more open-source projects.
-
-Thank you for visiting this repository!
-
-
-## 📜 License
-
-This project is open-source and available under the **MIT License**.
+- 🧱 **HTML5** for the page structure
+- 🎨 **CSS3**: grid, flexbox, `backdrop-filter`, gradients, media queries
+- ⚙️ **Vanilla JavaScript**: DOM building and the Clipboard API
+- 🔤 **Inter** font from Google Fonts
 
 ## 🤝 Contributing
 
-🎯 Contributions are welcome! If you have suggestions or want to enhance the project, feel free to fork the repository and submit a pull request.
+Ideas and pull requests are welcome! 🎯 Some good first steps:
+
+- 🌗 A gradient generator and a light/dark preview of the palette
+- 💾 Saving favourite palettes in `localStorage`
+- 📦 Exporting all tokens as CSS variables or a JSON file
+- 🔤 A typography scale card
+
+Fork the repo, create a branch, commit your change and open a pull request.
+
+## 📄 License
+
+This project is released under the [MIT License](./LICENSE).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let’s connect! You can reach me on these platforms:
+💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
 
 <div align="center">
-  <table>
-    <tr>
-      <td>
-        <a href="https://iqbolshoh.uz" target="_blank">
-          <img src="https://img.icons8.com/color/48/domain.png" 
-               height="40" width="40" alt="Website" title="Website" />
-        </a>
-      </td>
-      <td>
-        <a href="mailto:iilhomjonov777@gmail.com" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg"
-               height="40" width="40" alt="Email" title="Email" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/iqbolshoh" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg"
-               height="40" width="40" alt="GitHub" title="GitHub" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.linkedin.com/in/iqbolshoh/" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg"
-               height="40" width="40" alt="LinkedIn" title="LinkedIn" />
-        </a>
-      </td>
-      <td>
-        <a href="https://t.me/iqbolshoh_777" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg"
-               height="40" width="40" alt="Telegram" title="Telegram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://wa.me/998997799333" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg"
-               height="40" width="40" alt="WhatsApp" title="WhatsApp" />
-        </a>
-      </td>
-      <td>
-        <a href="https://instagram.com/iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg"
-               height="40" width="40" alt="Instagram" title="Instagram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://x.com/iqbolshoh_777" target="_blank">
-          <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"
-               height="40" width="40" alt="X" title="X (Twitter)" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.youtube.com/@Iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg"
-               height="40" width="40" alt="YouTube" title="YouTube" />
-        </a>
-      </td>
-    </tr>
-  </table>
+
+[![Website](https://img.shields.io/badge/Website-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://iqbolshoh.uz)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iilhomjonov777@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqbolshoh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/iqbolshoh)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+998997799333)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/998997799333)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbolshoh.dev)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/iqbolshoh_dev)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@iqbolshoh_dev)
+
 </div>
-
-
-
-
-
