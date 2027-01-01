@@ -1,4 +1,4 @@
-# 🎨 Design System Builder
+# 🎨 JavaScript Design Tokens
 
 A small, good-looking **design token generator** for the browser. 🧩 Hit **Generate** to get a fresh **colour palette**, browse a ready **spacing scale**, and **click any token to copy it** straight into your CSS.
 
