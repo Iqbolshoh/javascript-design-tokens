@@ -45,7 +45,8 @@ header p {
 /* LAYOUT */
 .container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
   gap: 25px;
   padding: 30px;
 }
@@ -59,6 +60,7 @@ header p {
   backdrop-filter: blur(20px);
   box-shadow: 0 10px 40px rgba(0,0,0,0.4);
   transition: 0.3s;
+  scroll-margin-top: 90px;
 }
 
 .card:hover {
@@ -120,8 +122,17 @@ button:hover {
   transform: scale(1.1) rotate(2deg);
 }
 
+.color-box:focus-visible,
+.spacing-item:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 3px;
+}
+
 /* SPACING */
 .spacing-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   background: rgba(255,255,255,0.08);
   margin: 10px 0;
   border-radius: 12px;
@@ -129,6 +140,20 @@ button:hover {
   cursor: pointer;
   transition: 0.3s;
   font-size: 13px;
+}
+
+.spacing-label {
+  flex: 0 0 64px;
+  white-space: nowrap;
+}
+
+.spacing-bar {
+  display: block;
+  height: 12px;
+  flex: 0 1 auto;
+  min-width: 4px;
+  border-radius: 6px;
+  background: linear-gradient(135deg,#4f46e5,#06b6d4);
 }
 
 .spacing-item:hover {
@@ -147,7 +172,7 @@ footer {
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* NAVBAR */
@@ -167,6 +192,7 @@ footer {
 
 /* LOGO */
 .logo {
+  white-space: nowrap;
   font-size: 18px;
   font-weight: 700;
   background: linear-gradient(135deg,#4f46e5,#06b6d4);
@@ -210,6 +236,10 @@ footer {
 
 /* CTA BUTTON */
 .cta {
+  display: inline-block;
+  white-space: nowrap;
+  text-decoration: none;
+  font-size: 14px;
   padding: 8px 14px;
   border: none;
   border-radius: 12px;
@@ -292,4 +322,24 @@ footer {
   font-size: 12px;
   border-top: 1px solid rgba(255,255,255,0.1);
   padding-top: 15px;
+}
+
+/* SMALL SCREENS: the four nav links do not fit next to the logo and button */
+@media (max-width: 640px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .container {
+    padding: 20px 16px;
+  }
+
+  .footer-links {
+    gap: 28px;
+    flex-wrap: wrap;
+  }
 }
