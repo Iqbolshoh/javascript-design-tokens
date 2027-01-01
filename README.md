@@ -27,11 +27,11 @@ Plain **HTML, CSS and JavaScript**. No build step, no dependencies, no tracking.
 
 ## ✨ Features
 
-- 🎨 **Random colour palette:** six random HEX colours per click, each swatch labelled with its code.
-- 📏 **Spacing scale:** the classic `4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64` px steps, drawn as bars in proportion to their size.
-- 📋 **One-click copy:** click a swatch to copy its HEX code, or a spacing bar to copy its value (`16px`), with a short *Copied!* confirmation.
+- 🎨 **Random colour palette:** six random HEX colours per click, each swatch labelled with its code in dark or white text, whichever reads better on it.
+- 📏 **Spacing scale:** the classic `4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64` px steps, each with a gradient bar drawn in proportion to its size.
+- 📋 **One-click copy:** click a swatch to copy its HEX code, or a spacing bar to copy its value (`16px`), with a short *Copied!* confirmation. Swatches and bars also work from the keyboard (`Tab`, then `Enter` or `Space`).
 - 🧊 **Glassmorphism UI:** frosted cards, a blurred glowing background and gradient buttons.
-- 🧭 **Sticky navbar** and a full footer, like a real SaaS landing page.
+- 🧭 **Sticky navbar** with jump links to each card, and a footer with the project and author links.
 - 📱 **Responsive layout:** two columns on desktop, one column on tablets and phones.
 - ⚡ **Zero dependencies:** three files, open `index.html` and it works.
 
@@ -64,7 +64,7 @@ Plain **HTML, CSS and JavaScript**. No build step, no dependencies, no tracking.
 3. 📏 Click a bar on the *Spacing Scale* card to copy that step, for example `16px`.
 4. 🧩 Paste the values into your CSS variables, Tailwind config or design file.
 
-> 💡 The browser only allows clipboard access on `https://` pages and on `localhost`, so run it through a local server (below) when copying does not work from `file://`.
+> 💡 Copying uses the Clipboard API on `https://` and `localhost`, and falls back to the classic copy command when `index.html` is opened straight from disk.
 
 ## 🚀 Getting Started
 
@@ -86,7 +86,9 @@ VS Code users can also use the **Live Server** extension (the repo sets it to po
 
 Everything lives in `script.js`:
 
-- 🎨 `randomColor()` builds one HEX colour, and `generateColors()` draws six swatches. Change the loop count for a bigger palette.
+- 🎨 `randomColor()` builds one six-digit HEX colour, and `generateColors()` draws six swatches. Change the loop count for a bigger palette.
+- 🔠 `readableTextColor()` picks dark or white label text from the colour's luminance.
+- 📋 `copyText()` and `makeCopyable()` handle the clipboard, the fallback and the *Copied!* label.
 - 📏 `generateSpacing()` reads the `sizes` array. Replace it with your own scale, for example `[2, 4, 8, 16, 32, 64]`.
 
 Colours, radii and the glass effect of the page itself are plain CSS in `style.css`.

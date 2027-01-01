@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body id="top">
 
     <header class="navbar">
   <div class="nav-left">
@@ -19,14 +19,14 @@
   </div>
 
   <nav class="nav-links">
-    <a href="#" class="active">Home</a>
-    <a href="#">Colors</a>
-    <a href="#">Spacing</a>
-    <a href="#">Docs</a>
+    <a href="#top" class="active">Home</a>
+    <a href="#colors">Colors</a>
+    <a href="#spacing">Spacing</a>
+    <a href="https://github.com/Iqbolshoh/javascript-design-tokens#readme" target="_blank" rel="noopener">Docs</a>
   </nav>
 
   <div class="nav-right">
-    <button class="cta">Get Pro</button>
+    <a class="cta" href="https://github.com/Iqbolshoh/javascript-design-tokens" target="_blank" rel="noopener">⭐ GitHub</a>
   </div>
 </header>
 
@@ -40,21 +40,21 @@
 <main class="container">
 
   <!-- COLORS -->
-  <section class="card">
+  <section class="card" id="colors">
     <div class="card-header">
       <h2>Color Palette</h2>
-      <button onclick="generateColors()">Generate</button>
+      <button type="button" id="generate-colors">Generate</button>
     </div>
     <div class="palette" id="palette"></div>
   </section>
 
   <!-- SPACING -->
-  <section class="card">
+  <section class="card" id="spacing">
     <div class="card-header">
       <h2>Spacing Scale</h2>
-      <button onclick="generateSpacing()">Generate</button>
+      <button type="button" id="generate-spacing">Generate</button>
     </div>
-    <div id="spacing"></div>
+    <div id="spacing-list"></div>
   </section>
 
 </main>
@@ -65,29 +65,29 @@
 
     <div class="footer-left">
       <h3>🎨 Design Tokens</h3>
-      <p>Build modern UI tokens faster: colors, spacing, typography.</p>
+      <p>Build modern UI tokens faster: colours and spacing, one click to copy.</p>
     </div>
 
     <div class="footer-links">
       <div>
-        <h4>Product</h4>
-        <a href="#">Features</a>
-        <a href="#">Pricing</a>
-        <a href="#">Docs</a>
+        <h4>Tokens</h4>
+        <a href="#colors">Colors</a>
+        <a href="#spacing">Spacing</a>
+        <a href="https://github.com/Iqbolshoh/javascript-design-tokens#readme" target="_blank" rel="noopener">Docs</a>
       </div>
 
       <div>
-        <h4>Company</h4>
-        <a href="#">About</a>
-        <a href="#">Blog</a>
-        <a href="#">Careers</a>
+        <h4>Project</h4>
+        <a href="https://github.com/Iqbolshoh/javascript-design-tokens" target="_blank" rel="noopener">Source code</a>
+        <a href="https://github.com/Iqbolshoh/javascript-design-tokens/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/Iqbolshoh/javascript-design-tokens/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
       </div>
 
       <div>
-        <h4>Support</h4>
-        <a href="#">Help Center</a>
-        <a href="#">Contact</a>
-        <a href="#">Status</a>
+        <h4>Author</h4>
+        <a href="https://iqbolshoh.uz" target="_blank" rel="noopener">iqbolshoh.uz</a>
+        <a href="https://github.com/iqbolshoh" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://t.me/+998997799333" target="_blank" rel="noopener">Telegram</a>
       </div>
     </div>
 
